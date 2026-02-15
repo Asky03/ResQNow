@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  RESPONDER
+}
+
+enum IncidentType {
+  flood
+  fire
+  medical
+  roadblock
+  landslide
+  other
+}
+
+enum IncidentSeverity {
+  low
+  medium
+  high
+}
+
+enum IncidentStatus {
+  open
+  acknowledged
+  assigned
+  resolved
+}
+
+enum AuditAction {
+  ACKNOWLEDGED
+  ASSIGNED
+  RESOLVED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole
+  createdAt    DateTime @default(now())
+
+  auditLogs IncidentAuditLog[]
+
+  @@index([email])
+}
+
+model Incident {
+  id          String            @id @default(cuid())
+  title       String
+  description String
+  type        IncidentType
+  severity    IncidentSeverity
+  status      IncidentStatus    @default(open)
+  lat         Float
+  lng         Float
+  addressText String?
+  reportCount Int               @default(1)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  reports   IncidentReport[]
+  auditLogs IncidentAuditLog[]
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([type])
+  @@index([severity])
+  @@index([lat, lng])
+}
+
+model IncidentReport {
+  id           String   @id @default(cuid())
+  incidentId   String
+  reporterNote String?
+  createdAt    DateTime @default(now())
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+}
+
+model IncidentAuditLog {
+  id          String      @id @default(cuid())
+  incidentId  String
+  actorUserId String
+  action      AuditAction
+  note        String?
+  createdAt   DateTime    @default(now())
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  actor    User     @relation(fields: [actorUserId], references: [id])
+
+  @@index([incidentId])
+  @@index([actorUserId])
+}

@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: resqnow
+          POSTGRES_PASSWORD: resqnow123
+          POSTGRES_DB: resqnow_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Run type check
+        run: npm run typecheck
+
+      - name: Run Prisma migrations
+        env:
+          DATABASE_URL: postgresql://resqnow:resqnow123@localhost:5432/resqnow_test?schema=public
+        run: npx prisma migrate deploy
+
+      - name: Run tests
+        env:
+          DATABASE_URL: postgresql://resqnow:resqnow123@localhost:5432/resqnow_test?schema=public
+          NEXTAUTH_SECRET: test-secret-min-32-characters-long
+          NEXTAUTH_URL: http://localhost:3000
+        run: npm test
+
+      - name: Build application
+        env:
+          DATABASE_URL: postgresql://resqnow:resqnow123@localhost:5432/resqnow_test?schema=public
+          NEXTAUTH_SECRET: test-secret-min-32-characters-long
+          NEXTAUTH_URL: http://localhost:3000
+        run: npm run build

@@ -129,11 +129,11 @@ export default function LoginPage() {
             <div className="space-y-1 text-xs text-gray-600">
               <p className="flex items-center gap-2">
                 <span className="font-medium text-blue-600">Admin:</span>
-                <span>admin@resqnow.com / admin123</span>
+                <span>Check seed output or set SEED_ADMIN_EMAIL/PASSWORD</span>
               </p>
               <p className="flex items-center gap-2">
                 <span className="font-medium text-green-600">Responder:</span>
-                <span>responder@resqnow.com / responder123</span>
+                <span>Check seed output or set SEED_RESPONDER_EMAIL/PASSWORD</span>
               </p>
             </div>
           </div>

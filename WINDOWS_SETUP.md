@@ -177,7 +177,7 @@ choco install postgresql
 
 # Login as postgres user, then:
 CREATE DATABASE resqnow;
-CREATE USER resqnow WITH PASSWORD 'resqnow123';
+CREATE USER resqnow WITH PASSWORD 'your-secure-password';
 GRANT ALL PRIVILEGES ON DATABASE resqnow TO resqnow;
 \q
 ```
@@ -195,7 +195,7 @@ npm install
 copy .env.example .env
 
 # Edit .env file with your database URL
-# DATABASE_URL="postgresql://resqnow:resqnow123@localhost:5432/resqnow?schema=public"
+# DATABASE_URL="postgresql://resqnow:your-secure-password@localhost:5432/resqnow?schema=public"
 notepad .env
 ```
 

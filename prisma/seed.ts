@@ -6,33 +6,47 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Seeding database...');
 
+  // Get credentials from environment variables or use secure defaults
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@example.com';
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD || generateSecurePassword();
+  const responderEmail = process.env.SEED_RESPONDER_EMAIL || 'responder@example.com';
+  const responderPassword = process.env.SEED_RESPONDER_PASSWORD || generateSecurePassword();
+
   // Create admin user
-  const adminPassword = await bcrypt.hash('admin123', 10);
+  const adminPasswordHash = await bcrypt.hash(adminPassword, 10);
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@resqnow.com' },
+    where: { email: adminEmail },
     update: {},
     create: {
-      email: 'admin@resqnow.com',
+      email: adminEmail,
       name: 'Admin User',
-      passwordHash: adminPassword,
+      passwordHash: adminPasswordHash,
       role: 'ADMIN',
     },
   });
   console.log('✅ Created admin user:', admin.email);
+  if (!process.env.SEED_ADMIN_PASSWORD) {
+    console.log('⚠️  Generated admin password:', adminPassword);
+    console.log('⚠️  SAVE THIS PASSWORD - it will not be shown again!');
+  }
 
   // Create responder user
-  const responderPassword = await bcrypt.hash('responder123', 10);
+  const responderPasswordHash = await bcrypt.hash(responderPassword, 10);
   const responder = await prisma.user.upsert({
-    where: { email: 'responder@resqnow.com' },
+    where: { email: responderEmail },
     update: {},
     create: {
-      email: 'responder@resqnow.com',
+      email: responderEmail,
       name: 'Responder User',
-      passwordHash: responderPassword,
+      passwordHash: responderPasswordHash,
       role: 'RESPONDER',
     },
   });
   console.log('✅ Created responder user:', responder.email);
+  if (!process.env.SEED_RESPONDER_PASSWORD) {
+    console.log('⚠️  Generated responder password:', responderPassword);
+    console.log('⚠️  SAVE THIS PASSWORD - it will not be shown again!');
+  }
 
   // Create sample incidents
   const incident1 = await prisma.incident.create({
@@ -64,6 +78,22 @@ async function main() {
   console.log('✅ Created sample incident:', incident2.title);
 
   console.log('🎉 Seeding completed!');
+  console.log('');
+  console.log('📝 IMPORTANT: Save the generated passwords above if you did not set environment variables!');
+}
+
+function generateSecurePassword(): string {
+  const length = 16;
+  const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+  let password = '';
+  const crypto = require('crypto');
+  const randomBytes = crypto.randomBytes(length);
+  
+  for (let i = 0; i < length; i++) {
+    password += charset[randomBytes[i] % charset.length];
+  }
+  
+  return password;
 }
 
 main()

@@ -1,0 +1,16 @@
+# Gitleaks ignore file
+# Add false positives here
+
+# Example placeholders in documentation
+**/README.md:*example*
+**/SECURITY.md:*REDACTED*
+**/GIT_HISTORY_CLEANUP.md:*REDACTED*
+
+# Test files with dummy data
+**/*.test.ts:*test-secret*
+**/*.test.tsx:*test-secret*
+
+# Example configuration files
+**/*.example:*
+**/.env.example:*
+**/.env.local.example:*

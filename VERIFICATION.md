@@ -22,8 +22,8 @@ Expected output:
 ✅ resqnow-db    | database system is ready to accept connections
 ✅ resqnow-app   | Prisma schema loaded from prisma/schema.prisma
 ✅ resqnow-app   | Running seed command...
-✅ resqnow-app   | ✅ Created admin user: admin@resqnow.com
-✅ resqnow-app   | ✅ Created responder user: responder@resqnow.com
+✅ resqnow-app   | ✅ Created admin user: admin@example.com (or your SEED_ADMIN_EMAIL)
+✅ resqnow-app   | ✅ Created responder user: responder@example.com (or your SEED_RESPONDER_EMAIL)
 ✅ resqnow-app   | 🎉 Seeding completed!
 ✅ resqnow-app   | ▲ Next.js 14.x.x
 ✅ resqnow-app   | - Local:        http://localhost:3000
@@ -65,8 +65,8 @@ docker exec -it resqnow-db psql -U resqnow -d resqnow
 SELECT email, role FROM "User";
 
 # Should see:
-# admin@resqnow.com     | ADMIN
-# responder@resqnow.com | RESPONDER
+# admin@example.com     | ADMIN  (or your SEED_ADMIN_EMAIL)
+# responder@example.com | RESPONDER  (or your SEED_RESPONDER_EMAIL)
 
 # Check incidents
 SELECT COUNT(*) FROM "Incident";
@@ -161,9 +161,10 @@ SELECT COUNT(*) FROM "Incident";
    - [ ] Demo credentials displayed
 
 ### 6.2 Login as Responder
-1. Enter credentials:
-   - Email: responder@resqnow.com
-   - Password: responder123
+1. Enter credentials from seed output:
+   ```bash
+   docker-compose logs app | grep "Created responder"
+   ```
 2. Click "Sign in"
 3. Verify:
    - [ ] Success toast appears

@@ -14,8 +14,8 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: resqnow
-          POSTGRES_PASSWORD: resqnow123
+          POSTGRES_USER: testuser
+          POSTGRES_PASSWORD: testpass
           POSTGRES_DB: resqnow_test
         options: >-
           --health-cmd pg_isready
@@ -48,19 +48,19 @@ jobs:
 
       - name: Run Prisma migrations
         env:
-          DATABASE_URL: postgresql://resqnow:resqnow123@localhost:5432/resqnow_test?schema=public
+          DATABASE_URL: postgresql://testuser:testpass@localhost:5432/resqnow_test?schema=public
         run: npx prisma migrate deploy
 
       - name: Run tests
         env:
-          DATABASE_URL: postgresql://resqnow:resqnow123@localhost:5432/resqnow_test?schema=public
-          NEXTAUTH_SECRET: test-secret-min-32-characters-long
+          DATABASE_URL: postgresql://testuser:testpass@localhost:5432/resqnow_test?schema=public
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET_TEST }}
           NEXTAUTH_URL: http://localhost:3000
         run: npm test
 
       - name: Build application
         env:
-          DATABASE_URL: postgresql://resqnow:resqnow123@localhost:5432/resqnow_test?schema=public
-          NEXTAUTH_SECRET: test-secret-min-32-characters-long
+          DATABASE_URL: postgresql://testuser:testpass@localhost:5432/resqnow_test?schema=public
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET_TEST }}
           NEXTAUTH_URL: http://localhost:3000
         run: npm run build

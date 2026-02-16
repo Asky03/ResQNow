@@ -264,8 +264,18 @@ npm run dev
 
 ## 🔐 Default Credentials
 
-- Admin: admin@resqnow.com / admin123
-- Responder: responder@resqnow.com / responder123
+Credentials are generated during seeding. Check the console output:
+```bash
+docker-compose logs app | grep "Created"
+```
+
+Or set custom credentials in `.env`:
+```env
+SEED_ADMIN_EMAIL="your-admin@example.com"
+SEED_ADMIN_PASSWORD="your-secure-password"
+SEED_RESPONDER_EMAIL="your-responder@example.com"
+SEED_RESPONDER_PASSWORD="your-secure-password"
+```
 
 ## 📊 Test Coverage
 

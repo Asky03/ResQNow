@@ -3,15 +3,15 @@ services:
     image: postgres:16-alpine
     container_name: resqnow-db
     environment:
-      POSTGRES_USER: resqnow
-      POSTGRES_PASSWORD: resqnow123
-      POSTGRES_DB: resqnow
+      POSTGRES_USER: ${POSTGRES_USER:-resqnow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: ${POSTGRES_DB:-resqnow}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U resqnow"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-resqnow}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -25,10 +25,14 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://resqnow:resqnow123@postgres:5432/resqnow?schema=public
-      NEXTAUTH_URL: http://localhost:3000
-      NEXTAUTH_SECRET: change-this-to-a-random-secret-in-production-min-32-chars
-      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NODE_ENV: ${NODE_ENV:-production}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD}
+      SEED_RESPONDER_EMAIL: ${SEED_RESPONDER_EMAIL}
+      SEED_RESPONDER_PASSWORD: ${SEED_RESPONDER_PASSWORD}
     ports:
       - "3000:3000"
     command: >

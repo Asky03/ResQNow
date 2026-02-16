@@ -1,0 +1,39 @@
+#!/bin/sh
+# Pre-commit hook to prevent committing secrets
+
+echo "🔍 Scanning for secrets..."
+
+# Check if gitleaks is installed
+if ! command -v gitleaks &> /dev/null; then
+    echo "⚠️  gitleaks not found. Install it to enable secret scanning:"
+    echo "   macOS:   brew install gitleaks"
+    echo "   Windows: choco install gitleaks"
+    echo "   Linux:   https://github.com/gitleaks/gitleaks/releases"
+    echo ""
+    echo "Skipping secret scan..."
+    exit 0
+fi
+
+# Run gitleaks on staged files
+gitleaks protect --staged --verbose --redact
+
+if [ $? -eq 1 ]; then
+    echo ""
+    echo "❌ COMMIT REJECTED: Secrets detected!"
+    echo ""
+    echo "🔒 Security violation: Your commit contains potential secrets."
+    echo ""
+    echo "What to do:"
+    echo "1. Remove the secrets from your files"
+    echo "2. Use environment variables instead"
+    echo "3. Add sensitive files to .gitignore"
+    echo "4. Never commit .env files"
+    echo ""
+    echo "To bypass this check (NOT RECOMMENDED):"
+    echo "   git commit --no-verify"
+    echo ""
+    exit 1
+fi
+
+echo "✅ No secrets detected. Proceeding with commit."
+exit 0

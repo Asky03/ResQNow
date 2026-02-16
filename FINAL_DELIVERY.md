@@ -166,8 +166,16 @@ docker-compose up --build
 ```
 
 ### Default Credentials
-- **Admin**: admin@resqnow.com / admin123
-- **Responder**: responder@resqnow.com / responder123
+Credentials are generated during database seeding. Check the console output:
+```bash
+docker-compose logs app | grep "Created"
+```
+
+To set custom credentials, add to `.env` before starting:
+```env
+SEED_ADMIN_EMAIL="your-admin@example.com"
+SEED_ADMIN_PASSWORD="your-secure-password"
+```
 
 ---
 

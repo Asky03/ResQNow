@@ -71,13 +71,28 @@ http://localhost:3000
 
 ## Default Login Credentials
 
-### Admin User
-- Email: `admin@resqnow.com`
-- Password: `admin123`
+Credentials are generated during database seeding. Check the console output or Docker logs:
 
-### Responder User
-- Email: `responder@resqnow.com`
-- Password: `responder123`
+```bash
+# View seed output
+docker-compose logs app | grep "Created"
+```
+
+You'll see output like:
+```
+✅ Created admin user: admin@example.com
+⚠️  Generated admin password: [random-password]
+✅ Created responder user: responder@example.com
+⚠️  Generated responder password: [random-password]
+```
+
+**To set custom credentials**, create a `.env` file with:
+```env
+SEED_ADMIN_EMAIL="your-admin@example.com"
+SEED_ADMIN_PASSWORD="your-secure-password"
+SEED_RESPONDER_EMAIL="your-responder@example.com"
+SEED_RESPONDER_PASSWORD="your-secure-password"
+```
 
 ## What You Can Do Now
 
@@ -243,7 +258,7 @@ npm install
 # Or use existing PostgreSQL installation
 
 # Edit .env file with your database URL
-# DATABASE_URL="postgresql://resqnow:resqnow123@localhost:5432/resqnow?schema=public"
+# DATABASE_URL="postgresql://resqnow:your-secure-password@localhost:5432/resqnow?schema=public"
 
 # Generate Prisma Client
 npx prisma generate
@@ -267,7 +282,7 @@ npm install
 # Start PostgreSQL
 docker run -d --name resqnow-postgres \
   -e POSTGRES_USER=resqnow \
-  -e POSTGRES_PASSWORD=resqnow123 \
+  -e POSTGRES_PASSWORD=your-secure-password \
   -e POSTGRES_DB=resqnow \
   -p 5432:5432 \
   postgres:16-alpine

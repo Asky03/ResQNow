@@ -85,7 +85,7 @@ npm install
 docker run -d \
   --name resqnow-postgres \
   -e POSTGRES_USER=resqnow \
-  -e POSTGRES_PASSWORD=resqnow123 \
+  -e POSTGRES_PASSWORD=your-secure-password \
   -e POSTGRES_DB=resqnow \
   -p 5432:5432 \
   postgres:16-alpine
@@ -100,10 +100,14 @@ npm run dev
 
 ## Default Credentials
 
-After seeding, use these credentials to login:
+After seeding, credentials are displayed in the console output. If you set environment variables `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_RESPONDER_EMAIL`, and `SEED_RESPONDER_PASSWORD`, those will be used. Otherwise, secure random passwords are generated.
 
-- **Admin**: admin@resqnow.com / admin123
-- **Responder**: responder@resqnow.com / responder123
+Check the seed output in your terminal or Docker logs:
+```bash
+docker-compose logs app | grep "Created admin user"
+```
+
+**Security Note**: Never use default or weak passwords in production. Always set strong passwords via environment variables.
 
 ## Available Scripts
 

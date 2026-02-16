@@ -300,7 +300,7 @@ cp .env.example .env
 docker-compose up --build
 
 # Open http://localhost:3000
-# Login: admin@resqnow.com / admin123
+# Login: Check seed output for credentials (docker-compose logs app | grep "Created")
 ```
 
 ## Documentation Index

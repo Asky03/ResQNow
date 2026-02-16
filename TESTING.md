@@ -78,18 +78,20 @@
 
 #### Test Case 4.1: Login as Admin
 1. Navigate to http://localhost:3000/login
-2. Enter credentials:
-   - Email: admin@resqnow.com
-   - Password: admin123
+2. Enter credentials from seed output (check Docker logs):
+   ```bash
+   docker-compose logs app | grep "Created admin"
+   ```
 3. Click "Sign in"
 4. Verify redirect to dashboard
 5. Verify user name and role displayed
 
 #### Test Case 4.2: Login as Responder
 1. Logout
-2. Login with:
-   - Email: responder@resqnow.com
-   - Password: responder123
+2. Login with responder credentials from seed output:
+   ```bash
+   docker-compose logs app | grep "Created responder"
+   ```
 3. Verify successful login
 
 #### Test Case 4.3: Invalid Credentials
@@ -248,8 +250,8 @@ docker exec -it resqnow-db psql -U resqnow -d resqnow
 SELECT email, role FROM "User";
 
 -- Should see:
--- admin@resqnow.com | ADMIN
--- responder@resqnow.com | RESPONDER
+-- admin@example.com | ADMIN  (or your SEED_ADMIN_EMAIL)
+-- responder@example.com | RESPONDER  (or your SEED_RESPONDER_EMAIL)
 
 -- Check incidents
 SELECT COUNT(*) FROM "Incident";
